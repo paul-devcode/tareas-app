@@ -1,21 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <title>Mis tareas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de tareas</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="container">
+<main class="container">
   <h1>Lista de tareas</h1>
 
-  <div class="input-group">
-    <input type="text" id="inputTarea" placeholder="Nueva tarea">
-    <button class="boton-crear" onclick="crearTarea()">Crear</button>
+  <form id="formTarea" class="input-group">
+    <input type="text" id="inputTarea" placeholder="Nueva tarea" aria-label="Nueva tarea" maxlength="200" required>
+    <button class="boton-crear" type="submit">Crear</button>
+  </form>
+
+  <div class="filtros" role="group" aria-label="Filtrar tareas">
+    <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+    <button type="button" data-filtro="completadas" aria-pressed="false">Completadas</button>
   </div>
 
+  <p id="aviso" class="aviso" role="alert" hidden></p>
   <ul id="listaTareas"></ul>
-</div>
+  <p id="vacio" class="vacio" hidden>No hay tareas en esta lista.</p>
+</main>
 
 <script src="script.js"></script>
 </body>

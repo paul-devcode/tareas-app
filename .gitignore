@@ -1,2 +1,3 @@
-node_modules
-tareas.db
+node_modules/
+*.db
+.env
